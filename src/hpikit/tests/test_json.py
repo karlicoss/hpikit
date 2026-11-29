@@ -81,7 +81,9 @@ def test_default_falls_back_to_stdlib(monkeypatch: pytest.MonkeyPatch) -> None:
         # only stdlib json accepts NaN, so this shows which backend parsed it
         assert math.isnan(loads(b'[NaN]')[0])
     [warning] = record
-    assert warning.filename == __file__
+    # before 3.14, the C warnings module ignores skip_file_prefixes, so the warning points inside json.py instead
+    if sys.version_info >= (3, 14):
+        assert warning.filename == __file__
 
     # only warns once per process
     with warnings.catch_warnings():
