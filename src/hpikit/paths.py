@@ -46,6 +46,8 @@ def get_files(
     :param: sort: Only applies to recursive/glob file discovery.
                   Otherwise, the order specified in arguments is preserved.
     :param: guess_compression: Wrap compressed files in kompress.CPath, so that they're decompressed transparently when read.
+                               Archives become a read-only kompress.ZipPath or TarPath instead, which read the archive's members like a directory.
+                               Their str() points inside the archive, e.g. export.zip/dir/file.json, so builtin open() fails on members.
 
     :return: Tuple of Path objects.
              Tuple instead of list is a bit friendlier for hashing/caching.
