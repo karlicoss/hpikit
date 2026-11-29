@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from _typeshed import SupportsRead
 
-type Json = dict[str, Any]  # todo Mapping?
+type Json = dict[str, Any]
 """
 A JSON object, e.g. a single exported item.
 load() and loads() return Any instead, since the top level of a file can also be a list.
