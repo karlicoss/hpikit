@@ -1,5 +1,4 @@
 import os
-import sys
 import zipfile
 from pathlib import Path
 
@@ -177,6 +176,11 @@ def test_compressed(tmp_path_cwd: Path) -> None:
         zf.writestr('path/in/archive', 'data in zip')
     file3.touch()
 
+    # guess_compression=False returns plain paths, e.g. for callers that open archives themselves
+    unwrapped = get_files(tmp_path_cwd, guess_compression=False)
+    assert unwrapped == (file1, file2, file3)
+    assert not any(isinstance(p, CPath | ZipPath) for p in unwrapped)
+
     results = get_files(tmp_path_cwd)
     [res1, res2, res3] = results
     assert isinstance(res1, CPath)
@@ -217,22 +221,3 @@ def tmp_path_cwd(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 # TODO not sure if should uniquify if the filenames end up same?
 # TODO not sure about the symlinks? and hidden files?
-
-
-def test_without_kompress(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    '''
-    kompress is optional: without it, compressed files are returned unwrapped by default.
-    guess_compression=True requires it.
-    '''
-    (tmp_path / 'file.json').touch()
-    (tmp_path / 'file.json.zst').touch()
-    # as if kompress wasn't installed: importing it now raises ModuleNotFoundError
-    monkeypatch.setitem(sys.modules, 'kompress', None)
-
-    found = get_files(tmp_path)
-    assert found == (tmp_path / 'file.json', tmp_path / 'file.json.zst')
-    assert not any(isinstance(p, CPath) for p in found)
-
-    assert get_files(tmp_path, guess_compression=False) == found
-    with pytest.raises(ModuleNotFoundError, match='kompress'):
-        get_files(tmp_path, guess_compression=True)

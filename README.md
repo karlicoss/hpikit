@@ -4,10 +4,10 @@ The library shared by [HPI](https://github.com/karlicoss/HPI) and its data expor
   e.g. [ghexport](https://github.com/karlicoss/ghexport) and [rexport](https://github.com/karlicoss/rexport).\
 It doesn't depend on HPI, so the exporters work without it.
 
-hpikit has no required dependencies.\
+Its only required dependency is [kompress](https://github.com/karlicoss/kompress), for reading compressed files.\
 Its extras are:
 
-- `optional`: [msgspec](https://github.com/msgspec/msgspec) for faster JSON parsing, and [kompress](https://github.com/karlicoss/kompress) for reading compressed files.
+- `optional`: [msgspec](https://github.com/msgspec/msgspec), for faster JSON parsing.
 - `interactive`: IPython, for the DAL command line's `--interactive`.
 
 ## Modules
@@ -15,7 +15,7 @@ Its extras are:
 - `hpikit.json`: `load(fp)`/`loads(data)` like the standard library's json, and `Json` (`dict[str, Any]`) for a JSON object.\
   msgspec is used if it's installed, otherwise stdlib json with a warning; `HPIKIT_JSON_BACKEND=msgspec` or `stdlib` picks one explicitly.\
   [doc/json_backends.md](doc/json_backends.md) compares the parsers.
-- `hpikit.paths`: `get_files` expands paths, globs and directories into a sorted tuple of paths, wrapping compressed ones in `kompress.CPath` if kompress is installed.\
+- `hpikit.paths`: `get_files` expands paths, globs and directories into a sorted tuple of paths, wrapping compressed ones in `kompress.CPath`.\
   `as_paths` just normalizes a path or paths, keeping a `CPath` as it is; `Paths` is the type both accept.
 - `hpikit.datetime`: checked `AwareDateTime`, `NaiveDateTime` and `Date` types, with the `aware()`, `naive()` and `date_only()` validators.\
   They're distinct types for type checkers but plain `datetime` and `date` at runtime, so [cachew](https://github.com/karlicoss/cachew) handles them.

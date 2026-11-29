@@ -49,7 +49,7 @@ def main[D](*, DAL: Callable[[tuple[Path, ...]], D], demo: Callable[[D], None] |
     p = make_parser()
     args = p.parse_args()
 
-    # DALs read sources via read_text()/open(), and get_files() wraps compressed exports (e.g. arctee's .json.zst) in CPath if kompress is installed
+    # DALs read sources via read_text()/open(), and get_files() wraps compressed exports (e.g. arctee's .json.zst) in CPath
     dal = DAL(get_files(args.paths))
     # logger.debug('using %s', sources)
 

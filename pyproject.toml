@@ -3,6 +3,7 @@
 dynamic = ["version"]  # version is managed by build backend
 name = "hpikit"
 dependencies = [
+    "kompress>=0.5.20261129",  # reading compressed files found by hpikit.paths.get_files, e.g. in the DAL command line
 ]
 requires-python = ">=3.12"
 
@@ -21,7 +22,6 @@ Homepage = "https://github.com/karlicoss/hpikit"
 [project.optional-dependencies]
 optional = [
     "msgspec",  # faster JSON parsing in hpikit.json, which otherwise falls back to stdlib json
-    "kompress",  # reading compressed files found by hpikit.paths.get_files, e.g. in the DAL command line
 ]
 interactive = [
     "IPython",  # for the DAL command line's --interactive
