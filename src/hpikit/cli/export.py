@@ -80,7 +80,7 @@ def get_params(parser: argparse.ArgumentParser, args: argparse.Namespace) -> dic
     Missing API parameters: {', '.join(missing_params)}
     This might cause issues with export (see README for setup instructions).
 """.rstrip(),
-            stacklevel=2,
+            skip_file_prefixes=(__file__,),
         )
     return params_dict
 

@@ -64,7 +64,10 @@ def get_files(
         gs = str(src)
         if '*' in gs:
             if glob != DEFAULT_GLOB:
-                warnings.warn(f"treating {gs} as glob path. Explicit glob={glob} argument is ignored!", stacklevel=2)
+                warnings.warn(
+                    f"treating {gs} as glob path. Explicit glob={glob} argument is ignored!",
+                    skip_file_prefixes=(__file__,),
+                )
             globbed = do_glob(gs)  # noqa: PTH207
             if sort:
                 globbed = sorted(globbed)
@@ -88,10 +91,10 @@ def get_files(
 
     if len(paths) == 0:
         # todo make it conditionally defensive based on some global settings
-        # stacklevel points at the caller (e.g. a module's inputs()), which helps figure out what config caused it
+        # attributed to the first caller outside this file (e.g. a module's inputs()), which helps figure out what config caused it
         warnings.warn(
             f'no paths were matched against {pp}. This might result in missing data. Likely, the directory you passed is empty.',
-            stacklevel=2,
+            skip_file_prefixes=(__file__,),
         )
 
     if guess_compression:

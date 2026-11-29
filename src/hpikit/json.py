@@ -83,7 +83,9 @@ def _default_backend() -> Callable[[bytes | str], Any]:
         warnings.warn(
             f"msgspec isn't installed, falling back to the slower stdlib json. "
             f"Install it, e.g. via hpikit[optional], or set {BACKEND_ENV_VAR}=stdlib to use stdlib json without this warning.",
-            stacklevel=4,  # the caller of load() or loads()
+            # the caller of load() or loads()
+            # before Python 3.14, the C warnings module ignores skip_file_prefixes, so the warning points inside this file there
+            skip_file_prefixes=(__file__,),
         )
         return _stdlib
     return _msgspec
