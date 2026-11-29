@@ -4,7 +4,6 @@ Finding input files from paths, directories and globs, so that compressed ones r
 
 from __future__ import annotations
 
-import importlib.util
 import os
 import warnings
 from collections.abc import Iterable, Sequence
@@ -39,7 +38,7 @@ def get_files(
     glob: str = DEFAULT_GLOB,
     *,
     sort: bool = True,
-    guess_compression: bool | None = None,
+    guess_compression: bool = True,
 ) -> tuple[Path, ...]:
     """
     Helper function to avoid boilerplate and 'discover' files in directories.
@@ -47,7 +46,6 @@ def get_files(
     :param: sort: Only applies to recursive/glob file discovery.
                   Otherwise, the order specified in arguments is preserved.
     :param: guess_compression: Wrap compressed files in kompress.CPath, so that they're decompressed transparently when read.
-                               None does that only if kompress is installed, whereas True requires it.
 
     :return: Tuple of Path objects.
              Tuple instead of list is a bit friendlier for hashing/caching.
@@ -96,11 +94,8 @@ def get_files(
             stacklevel=2,
         )
 
-    if guess_compression is None:
-        # optional dependency, see the 'optional' extra
-        # without it, compressed files are returned as they are, and reading them fails later
-        guess_compression = importlib.util.find_spec('kompress') is not None
     if guess_compression:
+        # imported here because it pulls in zipfile, tarfile and the compression modules, which as_paths() users don't need
         from kompress import CPath, is_compressed
 
         # note: ideally we'd just wrap everything in CPath for simplicity, however
